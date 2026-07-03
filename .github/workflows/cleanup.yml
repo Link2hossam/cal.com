@@ -43,12 +43,14 @@ jobs:
       - name: Delete reports from repo for branch
         if: ${{ env.BRANCH_REPORTS_EXIST == 'true' }}
         timeout-minutes: 3
+        env:
+          BRANCH_REF: ${{ github.event.ref }}
         run: |
           cd $BRANCH_REPORTS_DIR/..
 
-          rm -rf ${{ github.event.ref }}
+          rm -rf $BRANCH_REF
           git add .
-          git commit -m "workflow: remove all reports for branch ${{ github.event.ref }}"
+          git commit -m "workflow: remove all reports for branch $BRANCH_REF"
 
           while true; do
             git pull --rebase
